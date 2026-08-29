@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>fhkzero</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <id>https://fhkzero.com/</id>
+  <link href="https://fhkzero.com/" rel="alternate"/>
+  <link href="https://fhkzero.com/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, fhkzero</rights>
+  <subtitle>Application Security · Vulnerability Research</subtitle>
+  <title>fhkzero</title>
+  <updated>2026-08-29T17:33:03.351Z</updated>
+  <entry>
+    <author>
+      <name>fhkzero</name>
+    </author>
+    <category term="notes" scheme="https://fhkzero.com/tags/notes/"/>
+    <content>
+      <![CDATA[<p>fhkzero is now live. I’ll be publishing notes, research, experiments, and technical write-ups around application security, vulnerability research, and related security topics here.</p><p>More soon.</p>]]>
+    </content>
+    <id>https://fhkzero.com/2026/08/29/site-test/</id>
+    <link href="https://fhkzero.com/2026/08/29/site-test/"/>
+    <published>2026-08-28T20:00:00.000Z</published>
+    <summary>fhkzero is live. More research and technical writing will follow.</summary>
+    <title>More to come.</title>
+    <updated>2026-08-29T17:33:03.351Z</updated>
+  </entry>
+</feed>
