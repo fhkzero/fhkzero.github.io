@@ -1696,14 +1696,19 @@ article .content .caption {
 .hall-of-fame-logo-link {
   cursor: pointer;
 }
-.hall-of-fame-logo-link img {
+.hall-of-fame-bayer img {
   filter: grayscale(0.05) saturate(0.92) brightness(1.82);
   opacity: 0.92;
 }
-.hall-of-fame-logo-link:hover img,
-.hall-of-fame-logo-link:focus-visible img {
+.hall-of-fame-bayer:hover img,
+.hall-of-fame-bayer:focus-visible img {
   filter: grayscale(0) saturate(1) brightness(1.9);
   opacity: 1;
+}
+.hall-of-fame-signify img {
+  width: 10rem;
+  max-width: 90%;
+  height: auto;
 }
 .certification-badge-static {
   cursor: default;
