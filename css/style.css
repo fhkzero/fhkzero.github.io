@@ -1482,7 +1482,7 @@ article .content .caption {
 .about-section {
   margin-top: 4.5rem;
 }
-.about-section:first-child {
+.about-section:first-of-type {
   margin-top: 0;
 }
 .about-section-title {
