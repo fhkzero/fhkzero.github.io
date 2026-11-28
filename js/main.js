@@ -1,112 +1,93 @@
-/**
- * Sets up Justified Gallery.
- */
+/** Sets up the optional Justified Gallery. */
 if (!!$.prototype.justifiedGallery) {
-  var options = {
-    rowHeight: 140,
-    margins: 4,
-    lastRow: "justify"
-  };
-  $(".article-gallery").justifiedGallery(options);
+  $('.article-gallery').justifiedGallery({rowHeight: 140, margins: 4, lastRow: 'justify'});
 }
 
-$(document).ready(function() {
+$(function() {
+  var headerToggle = $('#header-menu-toggle');
+  var headerLinks = $('#primary-nav');
 
-  /**
-   * Shows the responsive navigation menu on mobile.
-   */
-  $("#header > #nav > ul > .icon").click(function() {
-    $("#header > #nav > ul").toggleClass("responsive");
+  function setHeaderMenu(open, restoreFocus) {
+    headerLinks.toggleClass('responsive', open);
+    headerToggle.attr('aria-expanded', String(open));
+    if (restoreFocus) headerToggle.trigger('focus');
+  }
+
+  headerToggle.on('click', function() {
+    setHeaderMenu(headerToggle.attr('aria-expanded') !== 'true');
+  });
+  $('#header').on('keydown', function(event) {
+    if (event.key === 'Escape' && headerToggle.attr('aria-expanded') === 'true') {
+      event.preventDefault();
+      setHeaderMenu(false, true);
+    }
   });
 
+  if (!$('.post').length) return;
 
-  /**
-   * Controls the different versions of  the menu in blog post articles 
-   * for Desktop, tablet and mobile.
-   */
-  if ($(".post").length) {
-    var menu = $("#menu");
-    var nav = $("#menu > #nav");
-    var menuIcon = $("#menu-icon, #menu-icon-tablet");
+  var menu = $('#post-menu');
+  var nav = $('#post-menu > #nav');
+  var menuIcons = $('#menu-icon, #menu-icon-tablet');
 
-    /**
-     * Display the menu on hi-res laptops and desktops.
-     */
-    if ($(document).width() >= 1440) {
-      menu.show();
-      menuIcon.addClass("active");
-    }
-
-    /**
-     * Display the menu if the menu icon is clicked.
-     */
-    menuIcon.click(function() {
-      if (menu.is(":hidden")) {
-        menu.show();
-        menuIcon.addClass("active");
-      } else {
-        menu.hide();
-        menuIcon.removeClass("active");
-      }
-      return false;
-    });
-
-    /**
-     * Add a scroll listener to the menu to hide/show the navigation links.
-     */
-    if (menu.length) {
-      $(window).on("scroll", function() {
-        var topDistance = menu.offset().top;
-
-        // hide only the navigation links on desktop
-        if (!nav.is(":visible") && topDistance < 50) {
-          nav.show();
-        } else if (nav.is(":visible") && topDistance > 100) {
-          nav.hide();
-        }
-
-        // on tablet, hide the navigation icon as well and show a "scroll to top
-        // icon" instead
-        if ( ! $( "#menu-icon" ).is(":visible") && topDistance < 50 ) {
-          $("#menu-icon-tablet").show();
-          $("#top-icon-tablet").hide();
-        } else if (! $( "#menu-icon" ).is(":visible") && topDistance > 100) {
-          $("#menu-icon-tablet").hide();
-          $("#top-icon-tablet").show();
-        }
-      });
-    }
-
-    /**
-     * Show mobile navigation menu after scrolling upwards,
-     * hide it again after scrolling downwards.
-     */
-    if ($( "#footer-post").length) {
-      var lastScrollTop = 0;
-      $(window).on("scroll", function() {
-        var topDistance = $(window).scrollTop();
-
-        if (topDistance > lastScrollTop){
-          // downscroll -> show menu
-          $("#footer-post").hide();
-        } else {
-          // upscroll -> hide menu
-          $("#footer-post").show();
-        }
-        lastScrollTop = topDistance;
-
-        // close all submenu"s on scroll
-        $("#nav-footer").hide();
-        $("#toc-footer").hide();
-
-        // show a "navigation" icon when close to the top of the page, 
-        // otherwise show a "scroll to the top" icon
-        if (topDistance < 50) {
-          $("#actions-footer > #top").hide();
-        } else if (topDistance > 100) {
-          $("#actions-footer > #top").show();
-        }
-      });
-    }
+  function setPostMenu(open, restoreFocus) {
+    menu.toggle(open);
+    menuIcons.attr('aria-expanded', String(open)).toggleClass('active', open);
+    if (restoreFocus) menuIcons.filter(':visible').first().trigger('focus');
   }
+
+  setPostMenu($(document).width() >= 1440);
+  menuIcons.on('click', function() { setPostMenu(!menu.is(':visible')); });
+  $('#header-post').on('keydown', function(event) {
+    if (event.key === 'Escape' && menu.is(':visible')) {
+      event.preventDefault();
+      setPostMenu(false, true);
+    }
+  });
+
+  var footer = $('#footer-post');
+  var mobilePanels = [
+    {button: $('#post-menu-toggle-mobile'), panel: $('#nav-footer')},
+    {button: $('#post-toc-toggle-mobile'), panel: $('#toc-footer')}
+  ];
+
+  function setMobilePanel(item, open, restoreFocus) {
+    item.panel.toggle(open);
+    item.button.attr('aria-expanded', String(open));
+    if (restoreFocus) item.button.trigger('focus');
+  }
+
+  mobilePanels.forEach(function(item) {
+    item.button.on('click', function() { setMobilePanel(item, !item.panel.is(':visible')); });
+    item.panel.add(item.button).on('keydown', function(event) {
+      if (event.key === 'Escape' && item.button.attr('aria-expanded') === 'true') {
+        event.preventDefault();
+        setMobilePanel(item, false, true);
+      }
+    });
+    item.panel.find('a').on('click', function() { setMobilePanel(item, false); });
+  });
+
+  var lastScrollTop = 0;
+  $(window).on('scroll', function() {
+    var scrollTop = $(window).scrollTop();
+    var topDistance = menu.offset().top;
+    if (!nav.find(':focus').length) nav.toggle(topDistance < 100);
+
+    // Do not hide a control that still owns keyboard focus.
+    if (!$('#menu-icon').is(':visible') && !menuIcons.is(':focus')) {
+      $('#menu-icon-tablet').toggle(topDistance < 100);
+      $('#top-icon-tablet').toggle(topDistance >= 100);
+    }
+
+    if (footer.length) {
+      footer.toggle(scrollTop <= lastScrollTop || footer.find(':focus').length > 0);
+      lastScrollTop = scrollTop;
+      mobilePanels.forEach(function(item) {
+        if (!item.panel.find(':focus').length && !item.button.is(':focus')) {
+          setMobilePanel(item, false);
+        }
+      });
+      $('#actions-footer > #top').toggle(scrollTop >= 100);
+    }
+  });
 });

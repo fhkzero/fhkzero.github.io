@@ -30,7 +30,7 @@
       <link rel="canonical" href="https://fhkzero.com/2026/08/29/site-test/">
     
     
-      <link rel="icon" type="image/png" href="/images/zero.png">
+      <link rel="icon" type="image/png" href="/images/favicon-48.png">
     
     <!-- title -->
     <title>More to come.</title>
@@ -43,7 +43,7 @@
 
     <!-- styles -->
     
-<link rel="stylesheet" href="/css/style.css?v=bd73da61cc58">
+<link rel="stylesheet" href="/css/style.css?v=c2889b4ab80f">
 
     <!-- persian styles -->
     
@@ -56,13 +56,14 @@
 <meta name="generator" content="Hexo 7.3.0"></head>
 
 <body class="max-width mx-auto px3 ltr">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     
       <div id="header-post">
-  <a id="menu-icon" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
-  <a id="menu-icon-tablet" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <button type="button" id="menu-icon" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="post-menu"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i></button>
+  <button type="button" id="menu-icon-tablet" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="post-menu"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i></button>
   <a id="top-icon-tablet" href="#" aria-label="Top" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
-  <span id="menu">
-    <span id="nav">
+  <div id="post-menu" style="display:none">
+    <nav id="nav" aria-label="Primary">
       <ul>
         <!--
        --><li class=""><a href="/">Home</a></li><!--
@@ -72,7 +73,7 @@
        --><li class=""><a href="/about/">About</a></li><!--
      -->
       </ul>
-    </span>
+    </nav>
     <br/>
     <span id="actions">
       <ul>
@@ -87,13 +88,14 @@
     <br/>
     
     
-  </span>
+  </div>
 </div>
 
     
     <div class="content index py4 ">
         
-        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+        <main id="main-content" class="page-content" tabindex="-1">
+            <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -135,11 +137,12 @@
 
 
 
+        </main>
         
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <nav id="nav-footer" aria-label="Primary" style="display: none">
       <ul>
         
           <li class=""><a href="/">Home</a></li>
@@ -149,13 +152,13 @@
           <li class=""><a href="/about/">About</a></li>
         
       </ul>
-    </div>
+    </nav>
 
     
     
 
     <div id="actions-footer">
-        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="post-menu-toggle-mobile" class="icon menu-toggle" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
@@ -211,14 +214,15 @@
   <script type="text/javascript">
   $(function() {
     // copy-btn HTML
-    var btn = "<span class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"Copy to clipboard!\">";
-    btn += '<i class="fa-regular fa-clone"></i>';
-    btn += '</span>';
+    var btn = "<button type=\"button\" class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"Copy to clipboard!\">";
+    btn += '<i class="fa-regular fa-clone" aria-hidden="true"></i>';
+    btn += '</button>';
     // mount it!
     $(".highlight table").before(btn);
     var clip = new ClipboardJS('.btn-copy', {
       text: function(trigger) {
-        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
+        return Array.from(trigger.nextElementSibling.querySelectorAll('.code .line'))
+          .map(function(line) { return line.textContent; }).join('\n') + '\n';
       }
     });
     clip.on('success', function(e) {
@@ -240,6 +244,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

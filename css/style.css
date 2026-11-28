@@ -448,7 +448,8 @@ body td {
 @font-face {
   font-style: normal;
   font-family: "Meslo LG";
-  src: local("Meslo LG S"), url("../lib/meslo-LG/MesloLGS-Regular.ttf") format("truetype");
+  font-display: swap;
+  src: local("Meslo LG S"), url("../lib/meslo-LG/MesloLGS-Regular.woff2") format("woff2"), url("../lib/meslo-LG/MesloLGS-Regular.ttf") format("truetype");
 }
 :root {
   --fhk-white: #fff;
@@ -504,6 +505,40 @@ body {
   text-rendering: geometricPrecision;
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
+}
+.menu-toggle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.menu-toggle:focus-visible {
+  outline: 1px solid #00e5ff;
+  outline-offset: 3px;
+}
+.page-content {
+  display: flow-root;
+}
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 6000000;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #00e5ff;
+  background: #1a1a1a;
+  color: rgba(255,255,255,0.84);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 1px solid #00e5ff;
+  outline-offset: 3px;
 }
 .content {
   position: relative;
@@ -671,6 +706,9 @@ body {
   font-style: normal;
   font-size: 0.8rem;
 }
+#header #nav #header-menu-toggle {
+  display: none;
+}
 #header #nav ul {
   margin: 0;
   padding: 0;
@@ -709,9 +747,6 @@ body {
   background: #00e5ff;
   content: "";
 }
-#header #nav ul .icon {
-  display: none;
-}
 #header #nav ul li:last-child {
   margin-right: 0;
   border-right: 0;
@@ -740,25 +775,24 @@ body {
     display: none;
     border-right: 0;
   }
-  #header #nav ul li.icon {
-    position: absolute;
-    top: 77px;
-    right: 1rem;
-    display: inline-block;
-    text-align: center;
-  }
   #header #nav ul.responsive li {
     display: block;
   }
   #header #nav ul.responsive li.active a:after {
     bottom: -0.35rem;
   }
-  #header #nav ul a[aria-label="Menu"] {
-    display: inline-block;
+  #header #nav #header-menu-toggle {
+    position: absolute;
+    top: 77px;
+    right: calc(1rem + 30px);
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: center;
     min-width: 48px;
     min-height: 48px;
+    line-height: 15px;
   }
-  #header #nav li:not(:first-child) {
+  #header #nav li {
     padding-top: 1rem;
     padding-left: 188px;
     font-size: 1rem;
@@ -768,11 +802,12 @@ body {
   position: fixed;
   top: 2rem;
   right: 0;
-  display: inline-block;
+  display: none;
   float: right;
   z-index: 100;
 }
-#header-post a {
+#header-post a,
+#header-post button.menu-toggle {
   background: none;
   color: inherit;
   text-decoration: none;
@@ -801,6 +836,7 @@ body {
   margin-right: 0;
 }
 #header-post #menu-icon {
+  display: none;
   float: right;
   margin-right: 2rem;
   margin-left: 15px;
@@ -829,11 +865,12 @@ body {
 #header-post .active {
   color: #00e5ff;
 }
-#header-post #menu {
-  display: none;
+#header-post #post-menu {
+  display: inline;
   margin-right: 2rem;
 }
 #header-post #nav {
+  display: inline-block;
   color: #949494;
   letter-spacing: 0.01em;
   font-weight: 200;
@@ -892,7 +929,8 @@ body {
   display: block;
   font-style: italic;
 }
-#header-post #toc {
+#header-post #post-toc {
+  display: none;
   float: right;
   clear: both;
   overflow: auto;
@@ -902,56 +940,56 @@ body {
   max-height: calc(95vh - 7rem);
   text-align: right;
 }
-#header-post #toc a:hover {
+#header-post #post-toc a:hover {
   color: rgba(0,229,255,0.42);
 }
-#header-post #toc .toc-level-1 > .toc-link {
+#header-post #post-toc .toc-level-1 > .toc-link {
   display: none;
 }
-#header-post #toc .toc-level-2 {
+#header-post #post-toc .toc-level-2 {
   color: rgba(255,255,255,0.84);
   font-size: 0.8rem;
 }
-#header-post #toc .toc-level-2:before {
+#header-post #post-toc .toc-level-2:before {
   color: #00e5ff;
   content: "#";
 }
-#header-post #toc .toc-level-3 {
+#header-post #post-toc .toc-level-3 {
   color: #848484;
   font-size: 0.7rem;
 }
-#header-post #toc .toc-level-4 {
+#header-post #post-toc .toc-level-4 {
   color: #6a6a6a;
   font-size: 0.4rem;
 }
-#header-post #toc .toc-level-5 {
+#header-post #post-toc .toc-level-5 {
   display: none;
 }
-#header-post #toc .toc-level-6 {
+#header-post #post-toc .toc-level-6 {
   display: none;
 }
-#header-post #toc .toc-number {
+#header-post #post-toc .toc-number {
   display: none;
 }
-@media screen and (max-width: 500px) {
+@media screen and (min-width: 500px) {
   #header-post {
-    display: none;
+    display: inline-block;
   }
 }
 @media screen and (max-width: 900px) {
-  #header-post #menu-icon {
-    display: none;
-  }
   #header-post #actions {
     display: none;
   }
 }
-@media screen and (max-width: 1199px) {
-  #header-post #toc {
-    display: none;
+@media screen and (min-width: 96rem) {
+  #header-post #post-toc {
+    display: block;
   }
 }
 @media screen and (min-width: 900px) {
+  #header-post #menu-icon {
+    display: inline-block;
+  }
   #header-post #menu-icon-tablet {
     display: none !important;
   }
@@ -998,10 +1036,12 @@ body {
   color: inherit;
   text-decoration: none;
 }
-#footer-post a.icon {
+#footer-post a.icon,
+#footer-post button.icon {
   background: none;
 }
-#footer-post a.icon:hover {
+#footer-post a.icon:hover,
+#footer-post button.icon:hover {
   color: rgba(0,229,255,0.42);
 }
 #footer-post #nav-footer {
@@ -1058,12 +1098,14 @@ body {
   text-align: center;
   white-space: nowrap;
 }
-#footer-post #actions-footer a {
+#footer-post #actions-footer a,
+#footer-post #actions-footer button.menu-toggle {
   display: inline-block;
   padding-left: 1rem;
   color: #949494;
 }
-#footer-post #actions-footer a:hover {
+#footer-post #actions-footer a:hover,
+#footer-post #actions-footer button.menu-toggle:hover {
   color: #00e5ff;
 }
 #footer-post #toc-footer {
@@ -2282,11 +2324,19 @@ code {
 .highlight figcaption:after {
   clear: both;
 }
-.highlight:hover .btn-copy {
+.highlight:hover .btn-copy,
+.highlight:focus-within .btn-copy {
   opacity: 1;
 }
 .highlight .btn-copy {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
   font-size: 1.2rem;
+  line-height: inherit;
+  cursor: pointer;
   position: absolute;
   right: 20px;
   opacity: 0;
@@ -2294,6 +2344,12 @@ code {
 }
 .highlight .btn-copy:hover {
   color: #00e5ff;
+}
+.highlight .btn-copy:focus-visible {
+  opacity: 1;
+  color: #00e5ff;
+  outline: 1px solid #00e5ff;
+  outline-offset: 3px;
 }
 .highlight pre {
   margin: 0;

@@ -16,9 +16,9 @@
       <name>fhkzero</name>
     </author>
     <category term="notes" scheme="https://fhkzero.com/tags/notes/"/>
-    <content>
-      <![CDATA[<p>fhkzero is now live. I’ll be publishing notes, research, experiments, and technical write-ups around application security, vulnerability research, and related security topics here.</p><p>More soon.</p>]]>
-    </content>
+    <content type="html">&lt;p&gt;fhkzero is now live. I’ll be publishing notes, research, experiments, and technical write-ups around application security, vulnerability research, and related security topics here.&lt;/p&gt;
+&lt;p&gt;More soon.&lt;/p&gt;
+</content>
     <id>https://fhkzero.com/2026/08/29/site-test/</id>
     <link href="https://fhkzero.com/2026/08/29/site-test/"/>
     <published>2026-08-28T20:00:00.000Z</published>
